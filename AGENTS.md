@@ -10,7 +10,7 @@ This is the entry point for any AI agent working on this project. Read this file
 
 ## What this project is
 
-claude-product-suite is a Claude plugin providing a modular toolbox of product, design, research, testing, communication, and creative workflow skills for product teams. Skills are useful independently and can be combined when a user asks for a connected workflow; the suite should not force a prescribed product lifecycle. Current skills include `product-suite-router` for job-to-be-done routing, `research` for brief-first source-led UX/product research, `contentsquare-analysis` for Contentsquare-only analytics workflows, `figma-writing` for safe write-side Figma MCP operations such as cloning frames, updating text while preserving design-system bindings, generating variants, and inserting nodes in auto-layout frames, `design-critique` for source-grounded UX critique of static design artefacts, `usertesting` for UserTesting.com study planning, script review, export guidance, and concise synthesis, `brainstorming` for product/design ideation, and `writing-style` for plain-language drafting and AI trope scrubbing.
+claude-product-suite is a Claude plugin providing a modular toolbox of product, design, research, testing, communication, and creative workflow skills for product teams. Skills are useful independently and can be combined when a user asks for a connected workflow; the suite should not force a prescribed product lifecycle. Current skills include `product-suite-router` for job-to-be-done routing, `research` for brief-first source-led UX/product research, `contentsquare-analysis` for Contentsquare-only analytics workflows, `figma-writing` for safe write-side Figma MCP operations such as cloning frames, updating text while preserving design-system bindings, generating variants, and inserting nodes in auto-layout frames, `design-critique` for source-grounded UX critique of static design artefacts, `usertesting` for UserTesting.com study planning, script review, export guidance, and concise synthesis, `brainstorming` for product/design ideation, `writing-style` for plain-language drafting and AI trope scrubbing, and `prototyping` for local React/Vite browser prototype creation and iteration.
 
 **Stack:** Claude plugin manifest, Markdown skills/playbooks, pure JavaScript helpers, Node.js built-in `node:test`
 
@@ -34,6 +34,7 @@ Use progressive specialist loading. Read the always-required files before starti
 | 6 - when routed to UserTesting.com | `skills/usertesting/SKILL.md` | UserTesting.com workflow router and testing safety guard |
 | 6 - when routed to brainstorming | `skills/brainstorming/SKILL.md` | Product/design ideation router and option-shaping guard |
 | 6 - when routed to writing style | `skills/writing-style/SKILL.md` | Plain-language drafting and AI trope-scrubbing guard |
+| 6 - when routed to browser prototyping | `skills/prototyping/SKILL.md` | Local browser-prototype router, approval guard, and progressive playbook map |
 | 7 - before helper changes | `skills/figma-writing/helpers/figma-helpers.js` | Shared helper preamble pasted into Figma MCP calls |
 | 7 - before Figma setup or permission changes | `skills/figma-writing/references/setup-and-permissions.md` | Write-capable Figma MCP setup, auth, and edit-access guidance |
 | 7 - before pitfall/playbook changes | `skills/figma-writing/references/pitfalls.md` | Index to focused Figma failure-mode references |
@@ -139,6 +140,7 @@ npm run release:check
 - Cloning a Figma node preserves bindings, but mutating styled properties under a binding can break them; use `setTextPreservingBindings` rather than bypassing it.
 - API-bound helpers require the hand-test guide against a real Figma file; unit tests only cover pure-data helper behavior.
 - `skills/figma-writing/references/pitfalls.md` is an index. Read the focused topic files under `skills/figma-writing/references/pitfalls/` instead of loading the whole failure-mode catalogue by default.
+- Browser prototype work routes to `skills/prototyping/`; its bundled starter is structural and unbranded, and generated projects remain local unless deployment is separately requested.
 
 ---
 
@@ -189,6 +191,11 @@ skills/
     SKILL.md                      # plain-language drafting and AI trope-scrubbing guard
     references/                   # writing quality bar and trope watchlist
     playbooks/                    # drafting and rewrite recipes
+  prototyping/
+    SKILL.md                      # browser-prototype router and approval guard
+    assets/starter/               # thin unbranded React/Vite starter
+    references/                   # fidelity, architecture, continuity, and pitfalls
+    playbooks/                    # create, iterate, verify, and handoff recipes
 tests/                            # Node test suite and Figma mocks
 docs/
   hand-test-figma-helpers.md

@@ -6,6 +6,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-07-27
+
+### Added
+
+- Added `prototyping`, an end-to-end specialist for non-technical users creating or iterating local browser prototypes from briefs, Figma designs, screenshots, assets, or existing projects.
+- Added wireframe, design-matched, and exploratory high-fidelity modes; a brief non-technical approval rundown before changes; browser, accessibility, screenshot, test, and build verification guidance; and explicit local-only deployment boundaries.
+- Added a thin unbranded React/Vite/JavaScript starter with central tokens, reusable components, separated fixture data and session state, a focused state-transition test, and a three-document continuity bundle.
+- Added focused prototyping references and playbooks for creation, iteration, fidelity, architecture, continuity, pitfalls, verification, and handoff.
+
+### Changed
+
+- Updated the product-suite router, capability map, README, roadmap, plugin metadata, startup routing table, and content-contract tests so local browser prototyping is an implemented specialist capability.
+
 ## [0.7.1] - 2026-06-30
 
 ### Changed

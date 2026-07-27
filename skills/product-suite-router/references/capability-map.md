@@ -19,8 +19,9 @@ workflow or one output is genuinely needed by another.
 | Design quality | Design critique | Implemented | `skills/design-critique/SKILL.md` |
 | Making artefacts | Figma writing | Existing partial v1 | `skills/figma-writing/SKILL.md`; includes write-capable setup and permission troubleshooting |
 | Making artefacts | Figma design-system-safe creation | Implemented guidance | `skills/figma-writing/SKILL.md`; use `playbooks/build-with-design-system.md` for frames, components, variables, modes, tokens, and auto-layout-safe UI |
-| Making artefacts | Wireframing | Future | General assistance until a dedicated skill exists |
-| Making artefacts | Prototyping | Future | General assistance until a dedicated skill exists |
+| Making artefacts | Figma-native wireframing | Future | General assistance until Figma writing gains a dedicated wireframing playbook |
+| Making artefacts | Browser wireframing | Implemented | `skills/prototyping/SKILL.md`; use `wireframe` fidelity mode |
+| Making artefacts | Prototyping | Implemented | `skills/prototyping/SKILL.md`; creates and iterates local React/Vite browser prototypes |
 | Making artefacts | Figma charts, graphs, and tables | Implemented guidance | `skills/figma-writing/SKILL.md`; use `playbooks/build-with-design-system.md` for editable design-system-aware tables, charts, and graphs |
 | Thinking and strategy | Brainstorming | Implemented | `skills/brainstorming/SKILL.md` |
 | Thinking and strategy | Product brief processing | Future | General assistance unless evidence gathering or source-led synthesis is requested |
@@ -42,6 +43,7 @@ workflow or one output is genuinely needed by another.
 - Route UserTesting.com study planning, script review, export guidance, and results synthesis to `usertesting`.
 - Route product/design ideation, concept shaping, option generation, idea narrowing, positioning angles, UX flow options, copy ideation, and experiment ideas to `brainstorming`.
 - Route writing, editing, rewrite, tone, voice, copy, prose, de-AI, AI trope scrubbing, and plain-language style passes to `writing-style`.
+- Route local browser prototype creation and iteration to `prototyping`.
 - Do not route decks, prototypes, wireframes, general testing plans, brief processing, brainstorming, or Figma work through research by default.
 - When a future capability is requested, help with general reasoning and say that the suite does not yet have a dedicated specialist skill for that capability.
 - When the user asks for a connected workflow, use the smallest set of implemented skills that actually serve the requested output.

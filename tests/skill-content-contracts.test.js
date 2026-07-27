@@ -405,6 +405,99 @@ test("roadmap captures planned suite capabilities", async () => {
   assert.match(roadmap, /INVEST reviews/i);
 });
 
+test('prototyping skill supports approved local browser prototype workflows', async () => {
+  const skill = await read('skills/prototyping/SKILL.md');
+  const fidelity = await read('skills/prototyping/references/fidelity-and-quality.md');
+  const architecture = await read('skills/prototyping/references/prototype-architecture.md');
+  const continuity = await read('skills/prototyping/references/continuity.md');
+  const pitfalls = await read('skills/prototyping/references/pitfalls.md');
+  const create = await read('skills/prototyping/playbooks/create-prototype.md');
+  const iterate = await read('skills/prototyping/playbooks/iterate-prototype.md');
+  const verify = await read('skills/prototyping/playbooks/verify-and-handoff.md');
+  const starterPackage = JSON.parse(await read('skills/prototyping/assets/starter/package.json'));
+  const rootPackage = JSON.parse(await read('package.json'));
+  const starterAgents = await read('skills/prototyping/assets/starter/AGENTS.md');
+  const starterClaude = await read('skills/prototyping/assets/starter/CLAUDE.md');
+  const starterReadme = await read('skills/prototyping/assets/starter/README.md');
+  const starterPrototype = await read('skills/prototyping/assets/starter/docs/PROTOTYPE.md');
+  const starterTokens = await read('skills/prototyping/assets/starter/src/design/tokens.css');
+  const starterIndex = await read('skills/prototyping/assets/starter/index.html');
+  const starterFavicon = await read('skills/prototyping/assets/starter/public/favicon.svg');
+  const starterGitignore = await read('skills/prototyping/assets/starter/.gitignore');
+
+  assert.match(skill, /name:\s*prototyping/);
+  assert.match(skill, /browser-based prototype/i);
+  assert.match(skill, /non-technical/i);
+  assert.match(skill, /brief.*rundown/i);
+  assert.match(skill, /Wait for approval/i);
+  assert.match(skill, /wireframe/i);
+  assert.match(skill, /design-matched/i);
+  assert.match(skill, /exploratory high-fidelity/i);
+  assert.match(skill, /local preview/i);
+  assert.match(skill, /Do not deploy/i);
+
+  assert.match(fidelity, /matching viewport/i);
+  assert.match(fidelity, /missing fonts/i);
+  assert.match(fidelity, /accessibility conflict/i);
+  assert.match(architecture, /React.*Vite.*JavaScript/is);
+  assert.match(architecture, /session-only/i);
+  assert.match(architecture, /one large component/i);
+  assert.match(continuity, /AGENTS\.md/i);
+  assert.match(continuity, /docs\/PROTOTYPE\.md/i);
+  assert.match(continuity, /replace stale/i);
+  assert.match(pitfalls, /false fidelity/i);
+  assert.match(pitfalls, /accidental production/i);
+  assert.match(pitfalls, /documentation bloat/i);
+
+  assert.match(create, /copy.*assets\/starter/is);
+  assert.match(create, /npm install/i);
+  assert.match(iterate, /preserve.*conventions/is);
+  assert.match(iterate, /scope change/i);
+  assert.match(verify, /production build/i);
+  assert.match(verify, /console/i);
+  assert.match(verify, /keyboard/i);
+  assert.match(verify, /screenshot/i);
+  assert.match(verify, /Deployment guidance is informational/i);
+  assert.match(verify, /separate explicit request.*deployment action/is);
+
+  assert.equal(starterPackage.scripts.test, 'node --test');
+  assert.match(starterPackage.scripts.check, /npm test.*npm run build/i);
+  assert.match(starterAgents, /README\.md/);
+  assert.match(starterAgents, /docs\/PROTOTYPE\.md/);
+  assert.match(starterClaude, /AGENTS\.md.*authoritative/is);
+  assert.match(starterClaude, /README\.md/);
+  assert.match(starterClaude, /docs\/PROTOTYPE\.md/);
+  assert.match(starterReadme, /local browser prototype/i);
+  assert.match(starterPrototype, /Fidelity mode/i);
+  assert.match(starterPrototype, /Supported screens and flows/i);
+  assert.match(starterPrototype, /Known gaps/i);
+  assert.match(starterTokens, /--color-/i);
+  assert.match(starterTokens, /--space-/i);
+  assert.match(starterTokens, /--font-/i);
+  assert.match(starterIndex, /rel="icon".*href="\/favicon\.svg"/i);
+  assert.match(starterFavicon, /<svg/i);
+  assert.match(starterGitignore, /node_modules\//i);
+  assert.match(starterGitignore, /dist\//i);
+  assert.match(starterGitignore, /\.vite\//i);
+  assert.match(starterGitignore, /\.env/i);
+  assert.match(
+    rootPackage.scripts.test,
+    /skills\/prototyping\/assets\/starter\/src\/app\/\*\.test\.js/,
+  );
+});
+
+test('router and capability map treat browser prototyping as implemented', async () => {
+  const router = await read('skills/product-suite-router/SKILL.md');
+  const capabilityMap = await read('skills/product-suite-router/references/capability-map.md');
+  const readme = await read('README.md');
+
+  assert.match(router, /browser.*prototyp/i);
+  assert.match(router, /skills\/prototyping\/SKILL\.md/);
+  assert.match(capabilityMap, /Prototyping.*Implemented.*skills\/prototyping\/SKILL\.md/is);
+  assert.match(readme, /`prototyping`/i);
+  assert.match(readme, /React.*Vite/i);
+});
+
 test("README frames the suite as a modular toolbox", async () => {
   const readme = await read("README.md");
 

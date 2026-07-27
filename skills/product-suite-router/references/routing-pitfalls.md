@@ -80,9 +80,9 @@ requests.
 ### Future capability is described as implemented
 
 #### Symptom
-The response claims the suite can create decks, prototypes, wireframes, user
-testing reports, product brief systems, or full design-system-safe Figma
-compositions through a dedicated skill when that skill does not exist yet.
+The response claims the suite can create decks, Figma-native wireframes, rich user
+testing reports, or product brief systems through a dedicated skill when that
+skill does not exist yet.
 
 #### Cause
 The router confuses the capability roadmap with the installed capability set.
@@ -93,6 +93,30 @@ so plainly and proceed with general assistance.
 
 #### When this matters
 Any request in a roadmap area that has no real skill folder yet.
+
+---
+
+## Prototype surface confusion
+
+### A browser prototype request is treated as Figma work, or vice versa
+
+#### Symptom
+A user asks for a working browser prototype and receives Figma mutation guidance,
+or asks for a Figma-canvas wireframe and receives a React project.
+
+#### Cause
+The router classifies both outputs as generic prototyping without checking the
+requested surface.
+
+#### Correct pattern
+Route local browser prototype creation and iteration to `prototyping`. Route
+Figma mutation to `figma-writing`; Figma-native wireframing remains future
+capability until its dedicated playbook exists. Ask one surface question only
+when the intended output is unclear.
+
+#### When this matters
+Requests containing prototype, wireframe, clickable design, Figma, browser, or
+working demo without a clear output surface.
 
 ---
 

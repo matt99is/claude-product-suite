@@ -14,6 +14,7 @@ Skills can be used independently or combined when a user asks for a multi-step w
 - **`usertesting`**. UserTesting.com workflow support for audience and screener definition, concise low-bias unmoderated test scripts, platform-realistic task/question blocks, export guidance, and compact qualitative synthesis with visuals where useful.
 - **`brainstorming`**. Product/design/creative ideation support for shaping fuzzy ideas, generating concepts, comparing options, narrowing directions, and creating lightweight handoffs without over-routing research, critique, testing, or Figma work.
 - **`writing-style`**. Plain-language drafting and rewrite support for product, design, research, stakeholder, marketing, and general communication. Scrubs common AI tropes, including em dash dependence, `not just X, but Y`, rule of three cadence, glossy transitions, and vague uplift language.
+- **`prototyping`**. End-to-end creation and iteration of local browser prototypes for non-technical users. Uses a thin React/Vite starter, wireframe, design-matched, and exploratory high-fidelity modes, a short approval rundown before changes, browser verification, and compact continuity documentation.
 
 Planned future skills or improvements live in [`docs/roadmap.md`](docs/roadmap.md). The roadmap is organised as toolbox areas for product teams: thinking and strategy, evidence and discovery, design quality, making artefacts, testing and iteration, and communication.
 
@@ -56,6 +57,11 @@ claude-product-suite/
 │   └── playbooks/
 ├── skills/writing-style/
 │   ├── SKILL.md
+│   ├── references/
+│   └── playbooks/
+├── skills/prototyping/
+│   ├── SKILL.md
+│   ├── assets/starter/
 │   ├── references/
 │   └── playbooks/
 ├── commands/
@@ -119,6 +125,11 @@ Adding a sibling skill follows the suite pattern established by the router, rese
 - A corresponding `/<skill-name>-learn` slash command at `commands/` when a learning loop is useful
 
 New skills should add a useful specialist tool to the product-team toolbox. They should not assume users must follow a fixed process before using them. UserTesting.com workflows are handled by `skills/usertesting/` when the job is study planning, script review, export guidance, or results synthesis. Product/design ideation and concept shaping are handled by `skills/brainstorming/`. Writing, editing, rewrite, tone, voice, copy, prose, and AI trope scrubbing are handled by `skills/writing-style/`.
+
+Browser prototype creation and iteration are handled by `skills/prototyping/`.
+New projects use its unbranded React/Vite starter; existing prototypes preserve
+sound local conventions. Prototypes stay local unless a user separately asks for
+deployment guidance or action.
 
 ## Learning loops
 

@@ -35,8 +35,8 @@ Skills should be useful independently and composable when the user asks for a co
 - [x] Add a progressive-disclosure maintenance pass for `figma-writing`: split the growing pitfalls catalogue into category-specific references, keeping `SKILL.md` as the lean router and turning `pitfalls.md` into an index.
 - [ ] Expand the Figma skill with wireframing support. Wireframing should live inside the Figma capability area because the likely output surface is Figma, not a separate standalone workflow.
 - [x] Add Figma chart, graph, and table generation guidance through the design-system-safe Figma playbook. Current coverage is playbook-level: use real components, variables, modes, auto-layout sizing, editable table-like structures, and truthful chart primitives; helper automation remains a future improvement.
-- [ ] Add a prototyping skill for producing high-fidelity prototypes from Figma designs or other sources. It should gather the information Claude needs before building and steer implementation toward the suite backend and frontend design principles rather than a monolithic React app.
-- [ ] Define prototyping standards for a centralised design library, reusable components, clear project structure, and adequate documentation.
+- [x] Add a prototyping skill for creating and iterating local browser prototypes from briefs, Figma designs, screenshots, assets, or existing projects. It uses wireframe, design-matched, and exploratory high-fidelity modes plus a short user-facing approval rundown before changes.
+- [x] Define prototyping standards through a thin unbranded React/Vite starter with a centralised design library of tokens and reusable components, separated fixtures and shared interaction state, browser verification, and a three-document continuity contract.
 - [ ] Promote durable `figma-writing` lessons from real builds into bundled helpers, pitfalls, or playbooks (gate on reliability per the experimental-track note above). Candidates surfaced while building a multi-section research board:
   - [ ] Add element-*creation* helpers such as `createStyledText` and `createCard`. Current helpers only mutate existing nodes, so from-scratch builds re-implement text/card creation in every script. A `createCard` should encode the FIXED-width frame + `FILL` children recipe.
   - [ ] Document a text-hyperlink technique (`node.hyperlink = {type:'URL', value}` after font load + characters, with underline + link fill).
@@ -67,7 +67,8 @@ Skills should be useful independently and composable when the user asks for a co
 ## Near-Term Priorities
 
 - [ ] Validate the current Figma writing track with the hand-test guide against a real editable Figma file, then promote only durable lessons into helpers, pitfalls, playbooks, or docs.
-- [ ] Shape the next specialist skill brief before implementation starts. Product/design brainstorming is implemented; deeper UserTesting.com report-template work remains a testing-and-iteration follow-up.
+- [ ] Validate the prototyping skill on a new real-world prototype and promote only durable starter, fidelity, verification, or continuity lessons.
+- [ ] Shape the next specialist skill brief before implementation starts. Product/design brainstorming and browser prototyping are implemented; deeper UserTesting.com report-template work remains a testing-and-iteration follow-up.
 - [ ] Decide the first external-sharing path: keep private for more hand-testing, share with named colleagues, or open the GitHub repo.
 - [ ] Keep install, update, changelog, release, and contribution docs accurate as plugin distribution matures.
 - [ ] Revisit roadmap priorities after the next real-world use of research, design critique, or Figma writing reveals repeated request patterns.

@@ -1,7 +1,7 @@
 {
   "name": "claude-product-suite",
-  "description": "Modular toolbox of product, design, research, Contentsquare analysis, testing, writing, and creative workflow skills for product teams. Includes router, research, Figma writing, design critique, UserTesting.com workflow, brainstorming, and writing style skills.",
-  "version": "0.7.1",
+  "description": "Modular toolbox of product, design, research, Contentsquare analysis, testing, prototyping, writing, and creative workflow skills for product teams. Includes local React/Vite browser prototyping for non-technical users.",
+  "version": "0.8.0",
   "author": {
     "name": "Matthew Lelonek"
   },
@@ -11,6 +11,7 @@
     "figma",
     "design",
     "product",
+    "prototype",
     "creative"
   ]
 }

@@ -28,7 +28,8 @@ is future capability rather than implemented behavior.
 10. If UserTesting.com study planning, script review, export guidance, or results synthesis is the user goal, route to `usertesting`.
 11. If product/design ideation, concept shaping, option generation, or idea narrowing is the user goal, route to `brainstorming`.
 12. If writing, editing, rewrite, tone, voice, copy, prose, or AI tropes are the user goal, route to `writing-style`.
-13. Ask one clarifying question when the request could mean research, analytics, synthesis, critique, testing, brainstorming, writing style, or artefact production.
+13. If creating or iterating a local browser prototype is the user goal, route to `prototyping`.
+14. Ask one clarifying question when the request could mean research, analytics, synthesis, critique, testing, brainstorming, writing style, or artefact production.
 
 ## Pre-flight checklist
 
@@ -51,7 +52,8 @@ Before doing product-suite work:
 - UserTesting.com study planning, script review, audience and screener setup, export guidance, or results synthesis -> `skills/usertesting/SKILL.md`.
 - Product/design brainstorming, concept shaping, option generation, positioning angles, UX flow options, feature ideation, copy ideation, or experiment ideas -> `skills/brainstorming/SKILL.md`.
 - Writing, editing, rewrite, tone, voice, copy, prose, de-AI, AI tropes, or plain-language style pass -> `skills/writing-style/SKILL.md`.
-- Product brief processing, wireframes, prototypes, and slide decks -> future specialist skills; use general assistance for now unless the user explicitly asks for an implemented specialist first.
+- Creating or iterating a browser-based prototype, including browser wireframes, design-matched UI, and exploratory high-fidelity flows -> `skills/prototyping/SKILL.md`.
+- Product brief processing, Figma-native wireframes, and slide decks -> future specialist skills; use general assistance for now unless the user explicitly asks for an implemented specialist first.
 
 ## Composition rules
 
@@ -76,6 +78,7 @@ question. Prefer questions that distinguish the user desired output:
 - "Is this a product/design brainstorming request, or do you want source-backed research?"
 - "Should I help with the testing plan, or synthesize results you already have?"
 - "Do you want a writing style pass, or do you want the underlying product/design content changed?"
+- "Do you want a browser prototype, or a wireframe created on the Figma canvas?"
 
 ## Verification
 
