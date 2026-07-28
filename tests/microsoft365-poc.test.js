@@ -56,6 +56,8 @@ test('Microsoft 365 PoC documents its local validation and rollback boundary', a
   assert.match(experiment, /## Hypothesis/);
   assert.match(experiment, /## Evidence so far/);
   assert.match(experiment, /## Tenant test matrix/);
+  assert.match(experiment, /## Tenant test results/);
+  assert.match(experiment, /Writing.*Pass/is);
   assert.match(experiment, /## Decision gate/);
   assert.match(experiment, /## Rollback/);
   assert.match(experiment, /Do not introduce the shared authoring layer/i);

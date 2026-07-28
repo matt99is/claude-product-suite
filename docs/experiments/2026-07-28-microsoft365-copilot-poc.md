@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: local packaging proven; tenant behavior untested
+- Status: tenant import and first private writing test passed; broader runtime and publishing untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -41,6 +41,7 @@ The following results are proven locally:
 - `pac copilot pack` accepted the workspace and created `cps_ProductSuitePoc.zip` with one agent component.
 - The unmanaged solution imported successfully into a personal Developer environment with Dataverse.
 - `pac copilot clone` retrieved the imported agent with the full instructions intact. Differences from the committed workspace were YAML quoting, blank lines, field order, and final-newline normalisation only.
+- The first private Copilot Studio writing test produced a concise stakeholder rewrite, preserved the supplied facts and intent, and stayed proportional to the request.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -84,6 +85,14 @@ Run these checks in order and record the result, tester, date, and material obse
 | Rollback | Restore the previous agent content or remove the development deployment | Users return to the prior behavior or lose access as intended |
 | Source alignment | Pull or clone the tenant agent after the update | Local files represent the tenant state without unexplained drift |
 
+## Tenant test results
+
+| Date | Area | Result | Observation |
+|---|---|---|---|
+| 2026-07-28 | Import | Pass | The unmanaged solution imported and the Product Suite PoC agent appeared without manual repair |
+| 2026-07-28 | Basic routing | Partial | A clear writing request selected writing behavior; the clear research route remains untested |
+| 2026-07-28 | Writing | Pass | The response was concise and preserved the facts and intent. It included a planning sentence, which the tester accepts. “On hold until that concludes” was accepted as a reasonable paraphrase of the supplied causal statement that the release decision remained pending while analytics validation was outstanding |
+
 ## Decision gate
 
 Continue to a permanent Microsoft target only if all of these are true:
@@ -108,3 +117,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 
 - 2026-07-28: Local CLI-authored workspace created, contract-tested, and packaged successfully. Tenant import and runtime behavior remain untested.
 - 2026-07-28: Unmanaged solution imported into a personal Developer environment. The agent was identified and cloned back successfully; its instructions remained semantically aligned with the committed source. Private test-chat behavior remains untested.
+- 2026-07-28: First private Copilot Studio writing test passed. The agent selected writing behavior, produced a concise stakeholder rewrite, and preserved the source meaning; internal planning text was visible and accepted by the tester.
