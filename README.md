@@ -18,6 +18,10 @@ Skills can be used independently or combined when a user asks for a multi-step w
 
 Planned future skills or improvements live in [`docs/roadmap.md`](docs/roadmap.md). The roadmap is organised as toolbox areas for product teams: thinking and strategy, evidence and discovery, design quality, making artefacts, testing and iteration, and communication.
 
+## Microsoft 365 Copilot experiment
+
+An isolated proof of concept on branch `poc/microsoft365-copilot` tests whether a smaller version of Product Suite can be maintained as a Copilot Studio agent without changing the Claude plugin. The current target adapts the router, research, and writing-style capabilities. See the [experiment record](docs/experiments/2026-07-28-microsoft365-copilot-poc.md) for evidence, limitations, tenant tests, decision criteria, and rollback.
+
 
 
 ## Layout

@@ -2,6 +2,8 @@
 
 This folder is an isolated, source-controlled Copilot Studio proof of concept. It adapts the Product Suite router plus the `research` and `writing-style` capabilities. It does not change the Claude plugin or its current source layout.
 
+The durable rationale, evidence, test matrix, and decision gate live in the [experiment record](../../docs/experiments/2026-07-28-microsoft365-copilot-poc.md).
+
 The workspace was created with Microsoft Power Platform CLI 2.10.1 using the CLI-authored Copilot Studio format:
 
 ```bash

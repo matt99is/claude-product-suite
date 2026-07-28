@@ -1,0 +1,106 @@
+# Microsoft 365 Copilot proof of concept
+
+- Date started: 2026-07-28
+- Status: local packaging proven; tenant behavior untested
+- Branch: `poc/microsoft365-copilot`
+- Commit establishing the PoC: `7457830`
+
+## Hypothesis
+
+A reduced Product Suite can run as a Microsoft Copilot Studio agent while the existing Claude plugin remains stable. If the Microsoft deployment and update loop works, both products can later be generated or adapted from a shared capability source without forcing identical platform behavior.
+
+This experiment tests the Microsoft target before changing the Claude plugin architecture.
+
+## Scope
+
+The PoC contains three adapted parts:
+
+- The Product Suite job-to-be-done router.
+- Source-led research behavior and evidence guardrails.
+- Plain-language writing and editing behavior.
+
+The PoC does not include Figma, Contentsquare, UserTesting.com, design critique, brainstorming, or browser prototyping. It contains no tenant identifiers, credentials, actions, knowledge sources, or production integrations.
+
+## Implementation
+
+Microsoft Power Platform CLI 2.10.1 generated a CLI-authored Copilot Studio workspace under `targets/microsoft365/`.
+
+The current instructions are manually adapted from:
+
+- `skills/product-suite-router/SKILL.md`
+- `skills/research/SKILL.md`
+- `skills/writing-style/SKILL.md`
+
+This manual adaptation is temporary. It lets the team evaluate Microsoft behavior without first committing to a generator or reorganising the Claude skills.
+
+## Evidence so far
+
+The following results are proven locally:
+
+- `pac copilot init` created an official CLI-authored workspace without connecting to a tenant.
+- `pac copilot pack` accepted the workspace and created `cps_ProductSuitePoc.zip` with one agent component.
+- Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
+- The full repository test suite and release checks pass.
+- The `main` branch and Claude plugin files remain unchanged.
+
+The following points are not yet proven:
+
+- The solution imports successfully into the intended Power Platform development environment.
+- The agent behaves well in Copilot Studio test chat and Microsoft 365 Copilot.
+- Research has sufficient source-retrieval capability in the chosen tenant and licensing configuration.
+- Local edits can be pushed, published, updated, and rolled back without losing source-control alignment.
+- The reduced experience is useful enough to justify maintaining a Microsoft target.
+
+## Tenant prerequisites
+
+Use a development Power Platform environment with Dataverse rather than production. The test owner needs permission to create or import solutions and agents. Generative AI features and the Copilot Studio app might require tenant-admin enablement.
+
+A Copilot Studio trial can be used for authoring and test chat, but Microsoft states that a trial cannot publish an agent. Testing the complete publish and update loop therefore needs suitable Copilot Studio or Microsoft 365 Copilot licensing, or tenant pay-as-you-go capacity where applicable.
+
+Current Microsoft references:
+
+- [Copilot Studio access and licensing](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions)
+- [Microsoft 365 Copilot development prerequisites](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites)
+- [Power Platform CLI Copilot commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/copilot)
+- [Publishing an agent for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-copilot-studio/microsoft-365-copilot-extend-with-agents)
+
+## Tenant test matrix
+
+Run these checks in order and record the result, tester, date, and material observations.
+
+| Area | Test | Pass condition |
+|---|---|---|
+| Import | Import the packaged solution into a development environment | The Product Suite PoC agent appears without manual repair |
+| Basic routing | Ask one clear research request and one clear writing request | Each request follows the intended capability without unnecessary process |
+| Ambiguity | Ask for help that could mean research or rewriting | The agent asks one useful clarifying question |
+| Research evidence | Request a small source-led comparison | Claims use available sources, inference is labelled, and unavailable retrieval is stated honestly |
+| Writing | Supply text for a light polish | Facts and intent are preserved; the edit stays proportional |
+| Unsupported capability | Ask the agent to edit Figma or query Contentsquare | It names the limitation and does not imply the action succeeded |
+| Publish | Publish to a restricted development audience | The intended tester can open and use the published agent |
+| Update | Change one writing instruction locally, push/import, and publish again | The published behavior changes while the Claude plugin remains unchanged |
+| Rollback | Restore the previous agent content or remove the development deployment | Users return to the prior behavior or lose access as intended |
+| Source alignment | Pull or clone the tenant agent after the update | Local files represent the tenant state without unexplained drift |
+
+## Decision gate
+
+Continue to a permanent Microsoft target only if all of these are true:
+
+- Import, publish, update, rollback, and source alignment work reliably in a development tenant.
+- Research and writing behavior is useful in real prompts, including honest handling of unavailable tools.
+- Updating the Microsoft adaptation is understandable and reviewable by the likely maintainer.
+- The Microsoft-specific files and release steps do not distort the Claude plugin workflow.
+- The value of the reduced Microsoft experience justifies its licensing and administration requirements.
+
+Do not introduce the shared authoring layer until this gate passes. If it passes, design the shared source and generators as a separate reviewed change, then migrate one capability at a time.
+
+## Rollback
+
+Before tenant import, discard the PoC branch and worktree to return to the Claude-only project. The `main` branch requires no rollback because the experiment has not been merged.
+
+After tenant import, remove or unpublish the development agent and delete the imported development solution only after confirming the exact tenant targets. Tenant cleanup is an administrative action and must not be inferred from deleting local files.
+
+## Experiment log
+
+Keep this section concise. Record only milestones that change the experiment decision.
+
+- 2026-07-28: Local CLI-authored workspace created, contract-tested, and packaged successfully. Tenant import and runtime behavior remain untested.

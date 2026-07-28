@@ -40,12 +40,23 @@ test('Microsoft 365 PoC preserves the core research and writing guardrails', asy
 });
 
 test('Microsoft 365 PoC documents its local validation and rollback boundary', async () => {
+  const projectReadme = await read('README.md');
   const readme = await read('targets/microsoft365/README.md');
+  const experiment = await read('docs/experiments/2026-07-28-microsoft365-copilot-poc.md');
 
+  assert.match(projectReadme, /Microsoft 365 Copilot experiment/i);
+  assert.match(projectReadme, /docs\/experiments\/2026-07-28-microsoft365-copilot-poc\.md/);
   assert.match(readme, /proof of concept/i);
   assert.match(readme, /pac copilot pack/i);
   assert.match(readme, /does not change the Claude plugin/i);
   assert.match(readme, /manually adapted/i);
   assert.match(readme, /shared authoring layer/i);
   assert.match(readme, /rollback/i);
+  assert.match(readme, /docs\/experiments\/2026-07-28-microsoft365-copilot-poc\.md/);
+  assert.match(experiment, /## Hypothesis/);
+  assert.match(experiment, /## Evidence so far/);
+  assert.match(experiment, /## Tenant test matrix/);
+  assert.match(experiment, /## Decision gate/);
+  assert.match(experiment, /## Rollback/);
+  assert.match(experiment, /Do not introduce the shared authoring layer/i);
 });
