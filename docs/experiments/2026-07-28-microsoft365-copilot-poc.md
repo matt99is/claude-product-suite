@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: classic-agent source and sync loop verified; built-in Web Search fails the reduced source guardrails with both GPT-5.5 Chat and Opus 4.8; full Claude source-quality parity and publishing untested
+- Status: classic-agent source and sync loop verified; full Claude source-quality parity improves transparency but built-in Web Search still fails authoritative retrieval; publishing untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -53,6 +53,7 @@ The following results are proven locally:
 - Changing only the model to Opus 4.8 did not fix the research result. The answer became longer but cited Wolf & Hare and OpenReplay rather than Apple, repeated the incomplete 44-by-44-point minimum claim, and added unsupported guidance. This isolates the main blocker to built-in Web Search retrieval and grounding rather than the general model's reasoning depth.
 - The Microsoft adaptation contains the Claude skill's core rules—prefer primary sources, read underlying pages, and prevent weak sources from carrying key claims—but not its full source-quality workflow. The Claude skill also loads explicit Strong/Medium/Weak trust tiers, allowed-use labels, candidate-source classification, and an exclusion step before synthesis. One exact-guardrail parity test remains before concluding that built-in Web Search needs replacement.
 - The classic candidate now embeds those full Claude source-quality rules, including the instruction to leave an evidence gap rather than substitute a blog when an expected official source cannot be found. The parity update passed local contract tests and pushed to the temporary agent as one change; its natural-prompt behavior remains to be tested.
+- In the full-rubric natural test, Opus 4.8 classified the W3C source as Strong, acknowledged that the Apple claim was supported only by secondary evidence, and disclosed that it could not retrieve an Apple page stating the figure. This is a meaningful transparency improvement. It still presented 44-by-44 points as Apple's confirmed minimum in the main comparison, cited third-party sources for that claim, and failed to find Apple's current accessibility page, so authoritative retrieval and enforcement of the allowed-use rule did not pass.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -60,7 +61,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- The full Claude source-quality rubric can make the classic agent reject weak key evidence when using built-in Web Search; if not, a deterministic research tool through an MCP server, REST API, custom connector, or custom-data flow is required.
+- A deterministic research tool through an MCP server, REST API, custom connector, or custom-data flow can retrieve and return authoritative page content with URLs reliably enough for Product Suite research.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -112,6 +113,7 @@ Run these checks in order and record the result, tester, date, and material obse
 | 2026-07-28 | Source alignment | Pass | Pulling immediately after the push applied zero changes, confirming an exact round trip for the first edit cycle; the pull took roughly ten minutes |
 | 2026-07-28 | Natural-prompt research | Partial / fail | The adapted agent routed and invoked Web Search automatically, but cited a third-party AccessiTool blog for Apple guidance and again omitted Apple's current default-versus-minimum distinction. Tool invocation passed; primary-source selection and evidence verification failed |
 | 2026-07-28 | Deep-model research | Fail | With only the model changed to Opus 4.8, the same prompt cited two third-party blogs rather than Apple, retained the incomplete threshold claim, and introduced additional unsupported recommendations. The model change did not repair built-in Web Search grounding |
+| 2026-07-28 | Full-rubric research parity | Fail with improvement | The agent classified source quality and disclosed the missing Apple primary source, but still used secondary material as the key basis for Apple's claimed minimum and failed to retrieve Apple's current accessibility page. Instructions improved honesty but did not make built-in search meet the evidence contract |
 
 ## Decision gate
 
@@ -146,3 +148,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: The natural research prompt triggered Web Search automatically, but GPT-5.5 Chat grounded the Apple claim in a third-party AccessiTool article and missed Apple's current threshold nuance. Instructions alone have not yet produced reliable source discipline; a controlled deeper-model test is next.
 - 2026-07-28: Opus 4.8 failed the reduced primary-source instructions and added unsupported detail. A direct comparison then found that the Microsoft adaptation omits Claude's explicit trust tiers and source-classification workflow. One full-rubric parity test is required before deciding whether to build a deterministic research tool or reduce Microsoft research scope.
 - 2026-07-28: Claude's full trust-tier, allowed-use, source-classification, exclusion, and source-note workflow was added to the classic candidate and pushed successfully with Opus 4.8 and Web Search unchanged. The identical natural prompt is the final built-in-search parity test.
+- 2026-07-28: The final parity test improved source labelling and evidence-gap disclosure but still failed authoritative retrieval and allowed secondary sources to carry the Apple claim. Further prompt or model tuning is not justified; research parity now requires a deterministic retrieval tool or a reduced Microsoft capability promise.
