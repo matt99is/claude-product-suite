@@ -82,6 +82,7 @@ test('Microsoft 365 PoC documents its local validation and rollback boundary', a
   const projectReadme = await read('README.md');
   const readme = await read('targets/microsoft365/README.md');
   const experiment = await read('docs/experiments/2026-07-28-microsoft365-copilot-poc.md');
+  const handoff = await read('docs/experiments/2026-07-28-microsoft365-copilot-conversation-handoff.md');
 
   assert.match(projectReadme, /Microsoft 365 Copilot experiment/i);
   assert.match(projectReadme, /docs\/experiments\/2026-07-28-microsoft365-copilot-poc\.md/);
@@ -100,4 +101,11 @@ test('Microsoft 365 PoC documents its local validation and rollback boundary', a
   assert.match(experiment, /## Decision gate/);
   assert.match(experiment, /## Rollback/);
   assert.match(experiment, /Do not introduce the shared authoring layer/i);
+  assert.match(experiment, /conversation and planning handoff/i);
+  assert.match(handoff, /## Original goal/);
+  assert.match(handoff, /## Research test progression/);
+  assert.match(handoff, /## Decisions still open/);
+  assert.match(handoff, /## Planning brief for Fable/);
+  assert.match(handoff, /### Acceptance test/);
+  assert.match(handoff, /## Rollback position/);
 });

@@ -5,6 +5,8 @@
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
+The companion [conversation and planning handoff](2026-07-28-microsoft365-copilot-conversation-handoff.md) records the rationale, test progression, current implementation, and planning brief for the next phase.
+
 ## Hypothesis
 
 A reduced Product Suite can run as a Microsoft Copilot Studio agent while the existing Claude plugin remains stable. If the Microsoft deployment and update loop works, both products can later be generated or adapted from a shared capability source without forcing identical platform behavior.
