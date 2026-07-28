@@ -51,7 +51,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- Open-web research can be enabled in the chosen tenant and environment. Microsoft documents an agent-level Web search setting, but it is absent here; the next diagnostic is the environment-level Bing search consent controlled by a Power Platform or Dynamics 365 administrator.
+- Open-web research can be enabled for this agent shape. The environment's generative AI, cross-region data movement, and Bing search controls are enabled, but the documented agent-level Web search setting is absent. The next diagnostic is a same-environment comparison with an agent created manually in the new authoring experience.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -97,7 +97,7 @@ Run these checks in order and record the result, tester, date, and material obse
 | 2026-07-28 | Import | Pass | The unmanaged solution imported and the Product Suite PoC agent appeared without manual repair |
 | 2026-07-28 | Basic routing | Pass | Clear writing and current-research requests selected the intended behavior |
 | 2026-07-28 | Writing | Pass | The response was concise and preserved the facts and intent. It included a planning sentence, which the tester accepts. “On hold until that concludes” was accepted as a reasonable paraphrase of the supplied causal statement that the release decision remained pending while analytics validation was outstanding |
-| 2026-07-28 | Research evidence | Fail / blocked | No live web-browsing tool was available. The response disclosed this but then supplied remembered claims and URLs it had not read, so the output was not source-led. The documented Web search setting is absent from this agent's Knowledge controls pending an environment-admin check |
+| 2026-07-28 | Research evidence | Fail / blocked | No live web-browsing tool was available. The response disclosed this but then supplied remembered claims and URLs it had not read, so the output was not source-led. The documented Web search setting is absent even though the environment's relevant generative AI and Bing controls are enabled |
 
 ## Decision gate
 
@@ -125,3 +125,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: Unmanaged solution imported into a personal Developer environment. The agent was identified and cloned back successfully; its instructions remained semantically aligned with the committed source. Private test-chat behavior remains untested.
 - 2026-07-28: First private Copilot Studio writing test passed. The agent selected writing behavior, produced a concise stakeholder rewrite, and preserved the source meaning; internal planning text was visible and accepted by the tester.
 - 2026-07-28: First source-led research test failed. The agent had no live browsing capability and answered from training knowledge after disclosing that limitation. The documented Web search toggle is absent from the agent UI; environment-level Bing search consent is the next diagnostic.
+- 2026-07-28: The environment-level generative AI, cross-region data movement, and Bing search controls were confirmed enabled. The missing Web search control is therefore isolated to the agent shape or current new-experience rollout; a manually created agent in the same environment is the next comparison.
