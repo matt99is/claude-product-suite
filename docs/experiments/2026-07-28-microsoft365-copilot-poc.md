@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: tenant import and private writing test passed; research is blocked by unavailable open-web search; publishing untested
+- Status: tenant import and private writing test passed; open-web search works in a manually created classic agent but not the CLI-created new-experience agent; publishing untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -44,6 +44,8 @@ The following results are proven locally:
 - The first private Copilot Studio writing test produced a concise stakeholder rewrite, preserved the supplied facts and intent, and stayed proportional to the request.
 - A private research test routed correctly but could not retrieve live sources. The agent disclosed that limitation, then answered from training knowledge; this failed the source-led research quality bar because the cited pages were not actually read.
 - The new agent experience shows public websites, SharePoint, OneDrive for Business, and file upload as knowledge sources, but does not show the documented Web search setting for this agent/environment.
+- A manually created classic agent in the same solution and environment exposes a Web search toggle in its generative-answers properties. With that toggle enabled, it returned current W3C and Apple links, proving that Bing-grounded retrieval is available in the environment.
+- The classic-agent control answer was not yet good enough for Product Suite research: it cited Apple's generic HIG landing page for a 44-by-44-point claim and omitted Apple's current distinction between the 44-by-44-point default and 28-by-28-point minimum control sizes for iOS and iPadOS.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -51,7 +53,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- Open-web research can be enabled for this agent shape. The environment's generative AI, cross-region data movement, and Bing search controls are enabled, but the documented agent-level Web search setting is absent. The next diagnostic is a same-environment comparison with an agent created manually in the new authoring experience.
+- A classic agent with Web search can preserve Product Suite instructions and round-trip cleanly through the CLI. The environment supports Bing-grounded retrieval, but the CLI-created new-experience agent doesn't expose Web search; the two authoring shapes now need a controlled source-maintenance comparison.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -98,6 +100,7 @@ Run these checks in order and record the result, tester, date, and material obse
 | 2026-07-28 | Basic routing | Pass | Clear writing and current-research requests selected the intended behavior |
 | 2026-07-28 | Writing | Pass | The response was concise and preserved the facts and intent. It included a planning sentence, which the tester accepts. “On hold until that concludes” was accepted as a reasonable paraphrase of the supplied causal statement that the release decision remained pending while analytics validation was outstanding |
 | 2026-07-28 | Research evidence | Fail / blocked | No live web-browsing tool was available. The response disclosed this but then supplied remembered claims and URLs it had not read, so the output was not source-led. The documented Web search setting is absent even though the environment's relevant generative AI and Bing controls are enabled |
+| 2026-07-28 | Classic web search control | Partial | A manually created classic agent used live web search and returned official W3C and Apple links. Retrieval passed, but evidence quality did not: the Apple citation was too broad and the answer omitted Apple's current default-versus-minimum control-size distinction |
 
 ## Decision gate
 
@@ -126,3 +129,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: First private Copilot Studio writing test passed. The agent selected writing behavior, produced a concise stakeholder rewrite, and preserved the source meaning; internal planning text was visible and accepted by the tester.
 - 2026-07-28: First source-led research test failed. The agent had no live browsing capability and answered from training knowledge after disclosing that limitation. The documented Web search toggle is absent from the agent UI; environment-level Bing search consent is the next diagnostic.
 - 2026-07-28: The environment-level generative AI, cross-region data movement, and Bing search controls were confirmed enabled. The missing Web search control is therefore isolated to the agent shape or current new-experience rollout; a manually created agent in the same environment is the next comparison.
+- 2026-07-28: A manually created agent was confirmed as classic by its Topics tab. Enabling Web search in generative-answers properties produced a Bing-grounded answer with official links, proving environment support. The answer remained only a partial research pass because its Apple citation and minimum-size interpretation were insufficiently precise.
