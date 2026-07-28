@@ -39,6 +39,33 @@ test('Microsoft 365 PoC preserves the core research and writing guardrails', asy
   assert.match(settings, /Do not optimize for AI detectors/i);
 });
 
+test('classic Microsoft 365 candidate keeps web research and model configuration in source', async () => {
+  const agent = await read('targets/microsoft365-classic/agent.mcs.yml');
+  const settings = await read('targets/microsoft365-classic/settings.mcs.yml');
+  const search = await read('targets/microsoft365-classic/topics/Search.mcs.yml');
+
+  assert.match(agent, /webBrowsing: true/);
+  assert.match(agent, /modelNameHint: GPT55Chat/);
+  assert.match(settings, /schemaName: cps_webSearchControl/);
+  assert.match(settings, /GenerativeActionsEnabled: true/);
+  assert.match(settings, /kind: GenerativeAIRecognizer/);
+  assert.match(search, /kind: SearchAndSummarizeContent/);
+  assert.match(search, /webBrowsing: true/);
+});
+
+test('classic Microsoft 365 candidate invokes source-led research without explicit browsing instructions', async () => {
+  const agent = await read('targets/microsoft365-classic/agent.mcs.yml');
+
+  assert.match(agent, /Use source-led research when/i);
+  assert.match(agent, /current, recent, latest, or otherwise time-sensitive/i);
+  assert.match(agent, /use Web Search without waiting for the user to request browsing/i);
+  assert.match(agent, /Never present memory as sourced evidence/i);
+  assert.match(agent, /Read the underlying source/i);
+  assert.match(agent, /link directly to the page that supports the claim/i);
+  assert.match(agent, /different definitions or thresholds/i);
+  assert.match(agent, /Separate sourced findings from inference/i);
+});
+
 test('Microsoft 365 PoC documents its local validation and rollback boundary', async () => {
   const projectReadme = await read('README.md');
   const readme = await read('targets/microsoft365/README.md');
