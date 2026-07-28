@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: tenant import and private writing test passed; open-web search works in a manually created classic agent but not the CLI-created new-experience agent; publishing untested
+- Status: classic-agent source, Web Search, and push/pull round trip verified; natural-prompt research retest and publishing remain untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -47,6 +47,8 @@ The following results are proven locally:
 - A manually created classic-authoring agent in the same solution and environment uses generative orchestration with GPT-5.5 Chat and exposes a Web search toggle. With that toggle enabled, it returned current W3C and Apple links, proving that Bing-grounded retrieval is available in the environment.
 - The classic-agent control answer was not yet good enough for Product Suite research: it cited Apple's generic HIG landing page for a 44-by-44-point claim and omitted Apple's current distinction between the 44-by-44-point default and 28-by-28-point minimum control sizes for iOS and iPadOS.
 - `pac copilot clone` downloaded the classic agent successfully to a temporary local folder. Its editable YAML records blank instructions, `webBrowsing: true`, the `GPT55Chat` model hint, generative orchestration, and the conversational-boosting search behavior. Microsoft keeps tenant connection metadata under `.mcs/` and generates an ignore rule for that directory.
+- The classic clone was added as an isolated candidate under `targets/microsoft365-classic/`. Its adapted Product Suite instructions tell the agent to invoke Web Search automatically for current or source-led research, verify direct supporting pages, and preserve conflicting definitions or thresholds.
+- `pac copilot push` applied the instruction change to the temporary classic agent, and the subsequent `pac copilot pull` reported zero changes. This proves source alignment for the first edit cycle. The pull took roughly ten minutes despite applying no changes, so update-loop latency remains a practical concern to retest.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -54,7 +56,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- The cloned classic agent can accept Product Suite instructions and round-trip cleanly after a local edit. Its source shape and Web Search setting are inspectable, but push/pull behavior after adding the adapted instructions remains untested.
+- The adapted classic agent invokes Web Search and follows Product Suite evidence guardrails from a natural request that does not explicitly ask for browsing or sources.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -102,6 +104,8 @@ Run these checks in order and record the result, tester, date, and material obse
 | 2026-07-28 | Writing | Pass | The response was concise and preserved the facts and intent. It included a planning sentence, which the tester accepts. “On hold until that concludes” was accepted as a reasonable paraphrase of the supplied causal statement that the release decision remained pending while analytics validation was outstanding |
 | 2026-07-28 | Research evidence | Fail / blocked | No live web-browsing tool was available. The response disclosed this but then supplied remembered claims and URLs it had not read, so the output was not source-led. The documented Web search setting is absent even though the environment's relevant generative AI and Bing controls are enabled |
 | 2026-07-28 | Classic web search control | Partial | A manually created classic-authoring agent using generative orchestration and GPT-5.5 Chat used live web search and returned official W3C and Apple links. Retrieval passed, but evidence quality did not: the Apple citation was too broad and the answer omitted Apple's current default-versus-minimum control-size distinction |
+| 2026-07-28 | Update | Pass | A local edit to the classic candidate's instruction block pushed successfully to the temporary development agent as one change |
+| 2026-07-28 | Source alignment | Pass | Pulling immediately after the push applied zero changes, confirming an exact round trip for the first edit cycle; the pull took roughly ten minutes |
 
 ## Decision gate
 
@@ -132,3 +136,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: The environment-level generative AI, cross-region data movement, and Bing search controls were confirmed enabled. The missing Web search control is therefore isolated to the agent shape or current new-experience rollout; a manually created agent in the same environment is the next comparison.
 - 2026-07-28: A manually created classic-authoring agent using generative orchestration and GPT-5.5 Chat produced a Bing-grounded answer after Web search was enabled, proving environment support. The answer remained only a partial research pass because its Apple citation and minimum-size interpretation were insufficiently precise.
 - 2026-07-28: The classic agent cloned locally through Power Platform CLI. Web Search, GPT-5.5 Chat, generative orchestration, and the instruction field are represented in editable YAML, while environment connection metadata is ignored. No clone files were added to the repository pending the source-shape decision.
+- 2026-07-28: The classic candidate was added under `targets/microsoft365-classic/`, contract-tested, reviewed, and pushed to the temporary tenant agent. The pull-back reported zero drift, although it took roughly ten minutes. The natural-prompt research retest is next.
