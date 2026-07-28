@@ -39,17 +39,20 @@ The following results are proven locally:
 
 - `pac copilot init` created an official CLI-authored workspace without connecting to a tenant.
 - `pac copilot pack` accepted the workspace and created `cps_ProductSuitePoc.zip` with one agent component.
+- The unmanaged solution imported successfully into a personal Developer environment with Dataverse.
+- `pac copilot clone` retrieved the imported agent with the full instructions intact. Differences from the committed workspace were YAML quoting, blank lines, field order, and final-newline normalisation only.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
 
 The following points are not yet proven:
 
-- The solution imports successfully into the intended Power Platform development environment.
 - The agent behaves well in Copilot Studio test chat and Microsoft 365 Copilot.
 - Research has sufficient source-retrieval capability in the chosen tenant and licensing configuration.
-- Local edits can be pushed, published, updated, and rolled back without losing source-control alignment.
+- Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
+
+Power Platform CLI 2.10.1 reports the imported agent's Dataverse component state as `Published`, but Microsoft documents that imported agents must still be explicitly published before they can be shared. No channel or audience was configured during import. In this environment, `pac copilot status` also fails while querying a missing `componentstate_Property` attribute, so the experiment does not use that command as publication evidence.
 
 ## Tenant prerequisites
 
@@ -104,3 +107,4 @@ After tenant import, remove or unpublish the development agent and delete the im
 Keep this section concise. Record only milestones that change the experiment decision.
 
 - 2026-07-28: Local CLI-authored workspace created, contract-tested, and packaged successfully. Tenant import and runtime behavior remain untested.
+- 2026-07-28: Unmanaged solution imported into a personal Developer environment. The agent was identified and cloned back successfully; its instructions remained semantically aligned with the committed source. Private test-chat behavior remains untested.
