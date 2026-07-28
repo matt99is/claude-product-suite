@@ -46,6 +46,7 @@ The following results are proven locally:
 - The new agent experience shows public websites, SharePoint, OneDrive for Business, and file upload as knowledge sources, but does not show the documented Web search setting for this agent/environment.
 - A manually created classic-authoring agent in the same solution and environment uses generative orchestration with GPT-5.5 Chat and exposes a Web search toggle. With that toggle enabled, it returned current W3C and Apple links, proving that Bing-grounded retrieval is available in the environment.
 - The classic-agent control answer was not yet good enough for Product Suite research: it cited Apple's generic HIG landing page for a 44-by-44-point claim and omitted Apple's current distinction between the 44-by-44-point default and 28-by-28-point minimum control sizes for iOS and iPadOS.
+- `pac copilot clone` downloaded the classic agent successfully to a temporary local folder. Its editable YAML records blank instructions, `webBrowsing: true`, the `GPT55Chat` model hint, generative orchestration, and the conversational-boosting search behavior. Microsoft keeps tenant connection metadata under `.mcs/` and generates an ignore rule for that directory.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -53,7 +54,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- A classic agent with Web search can preserve Product Suite instructions and round-trip cleanly through the CLI. The environment supports Bing-grounded retrieval, but the CLI-created new-experience agent doesn't expose Web search; the two authoring shapes now need a controlled source-maintenance comparison.
+- The cloned classic agent can accept Product Suite instructions and round-trip cleanly after a local edit. Its source shape and Web Search setting are inspectable, but push/pull behavior after adding the adapted instructions remains untested.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -130,3 +131,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: First source-led research test failed. The agent had no live browsing capability and answered from training knowledge after disclosing that limitation. The documented Web search toggle is absent from the agent UI; environment-level Bing search consent is the next diagnostic.
 - 2026-07-28: The environment-level generative AI, cross-region data movement, and Bing search controls were confirmed enabled. The missing Web search control is therefore isolated to the agent shape or current new-experience rollout; a manually created agent in the same environment is the next comparison.
 - 2026-07-28: A manually created classic-authoring agent using generative orchestration and GPT-5.5 Chat produced a Bing-grounded answer after Web search was enabled, proving environment support. The answer remained only a partial research pass because its Apple citation and minimum-size interpretation were insufficiently precise.
+- 2026-07-28: The classic agent cloned locally through Power Platform CLI. Web Search, GPT-5.5 Chat, generative orchestration, and the instruction field are represented in editable YAML, while environment connection metadata is ignored. No clone files were added to the repository pending the source-shape decision.
