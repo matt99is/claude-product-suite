@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: classic-agent source, Web Search, and push/pull round trip verified; natural-prompt research routes and browses automatically but fails primary-source selection; publishing untested
+- Status: classic-agent source and sync loop verified; built-in Web Search fails the reduced source guardrails with both GPT-5.5 Chat and Opus 4.8; full Claude source-quality parity and publishing untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -50,6 +50,8 @@ The following results are proven locally:
 - The classic clone was added as an isolated candidate under `targets/microsoft365-classic/`. Its adapted Product Suite instructions tell the agent to invoke Web Search automatically for current or source-led research, verify direct supporting pages, and preserve conflicting definitions or thresholds.
 - `pac copilot push` applied the instruction change to the temporary classic agent, and the subsequent `pac copilot pull` reported zero changes. This proves source alignment for the first edit cycle. The pull took roughly ten minutes despite applying no changes, so update-loop latency remains a practical concern to retest.
 - With the adapted instructions active, the natural WCAG/Apple prompt invoked research and Web Search without mentioning browsing or sources. The answer still treated 44-by-44 points as Apple's minimum and cited a third-party AccessiTool blog rather than Apple, so primary-source selection and conflicting-threshold verification failed even though routing and retrieval succeeded.
+- Changing only the model to Opus 4.8 did not fix the research result. The answer became longer but cited Wolf & Hare and OpenReplay rather than Apple, repeated the incomplete 44-by-44-point minimum claim, and added unsupported guidance. This isolates the main blocker to built-in Web Search retrieval and grounding rather than the general model's reasoning depth.
+- The Microsoft adaptation contains the Claude skill's core rules—prefer primary sources, read underlying pages, and prevent weak sources from carrying key claims—but not its full source-quality workflow. The Claude skill also loads explicit Strong/Medium/Weak trust tiers, allowed-use labels, candidate-source classification, and an exclusion step before synthesis. One exact-guardrail parity test remains before concluding that built-in Web Search needs replacement.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
@@ -57,7 +59,7 @@ The following results are proven locally:
 The following points are not yet proven:
 
 - The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
-- A deeper model or a more deterministic research tool can make the classic agent obey primary-source and cross-source verification guardrails reliably enough for Product Suite research.
+- The full Claude source-quality rubric can make the classic agent reject weak key evidence when using built-in Web Search; if not, a deterministic research tool through an MCP server, REST API, custom connector, or custom-data flow is required.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -108,6 +110,7 @@ Run these checks in order and record the result, tester, date, and material obse
 | 2026-07-28 | Update | Pass | A local edit to the classic candidate's instruction block pushed successfully to the temporary development agent as one change |
 | 2026-07-28 | Source alignment | Pass | Pulling immediately after the push applied zero changes, confirming an exact round trip for the first edit cycle; the pull took roughly ten minutes |
 | 2026-07-28 | Natural-prompt research | Partial / fail | The adapted agent routed and invoked Web Search automatically, but cited a third-party AccessiTool blog for Apple guidance and again omitted Apple's current default-versus-minimum distinction. Tool invocation passed; primary-source selection and evidence verification failed |
+| 2026-07-28 | Deep-model research | Fail | With only the model changed to Opus 4.8, the same prompt cited two third-party blogs rather than Apple, retained the incomplete threshold claim, and introduced additional unsupported recommendations. The model change did not repair built-in Web Search grounding |
 
 ## Decision gate
 
@@ -140,3 +143,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: The classic agent cloned locally through Power Platform CLI. Web Search, GPT-5.5 Chat, generative orchestration, and the instruction field are represented in editable YAML, while environment connection metadata is ignored. No clone files were added to the repository pending the source-shape decision.
 - 2026-07-28: The classic candidate was added under `targets/microsoft365-classic/`, contract-tested, reviewed, and pushed to the temporary tenant agent. The pull-back reported zero drift, although it took roughly ten minutes. The natural-prompt research retest is next.
 - 2026-07-28: The natural research prompt triggered Web Search automatically, but GPT-5.5 Chat grounded the Apple claim in a third-party AccessiTool article and missed Apple's current threshold nuance. Instructions alone have not yet produced reliable source discipline; a controlled deeper-model test is next.
+- 2026-07-28: Opus 4.8 failed the reduced primary-source instructions and added unsupported detail. A direct comparison then found that the Microsoft adaptation omits Claude's explicit trust tiers and source-classification workflow. One full-rubric parity test is required before deciding whether to build a deterministic research tool or reduce Microsoft research scope.

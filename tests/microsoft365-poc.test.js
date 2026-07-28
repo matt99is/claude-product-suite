@@ -39,13 +39,13 @@ test('Microsoft 365 PoC preserves the core research and writing guardrails', asy
   assert.match(settings, /Do not optimize for AI detectors/i);
 });
 
-test('classic Microsoft 365 candidate keeps web research and model configuration in source', async () => {
+test('classic Microsoft 365 candidate keeps web research and tested model configuration in source', async () => {
   const agent = await read('targets/microsoft365-classic/agent.mcs.yml');
   const settings = await read('targets/microsoft365-classic/settings.mcs.yml');
   const search = await read('targets/microsoft365-classic/topics/Search.mcs.yml');
 
   assert.match(agent, /webBrowsing: true/);
-  assert.match(agent, /modelNameHint: GPT55Chat/);
+  assert.match(agent, /modelNameHint: Opus48/);
   assert.match(settings, /schemaName: cps_webSearchControl/);
   assert.match(settings, /GenerativeActionsEnabled: true/);
   assert.match(settings, /kind: GenerativeAIRecognizer/);

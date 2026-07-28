@@ -5,7 +5,7 @@ This folder is the source-controlled clone of the temporary **Web Search Control
 The candidate uses:
 
 - Generative orchestration.
-- GPT-5.5 Chat.
+- Claude Opus 4.8 for the controlled deep-model comparison.
 - Web Search through Bing grounding.
 - Product Suite instructions manually adapted from the current router, research, and writing-style skills.
 
@@ -40,7 +40,7 @@ Pull before editing when the tenant agent might have changed. Review pulled diff
 
 ## Current test
 
-Keep GPT-5.5 Chat and Web Search unchanged. After pushing the adapted instructions, start a fresh Copilot Studio test session and ask naturally:
+Keep Web Search unchanged. After changing the model, start a fresh Copilot Studio test session and ask naturally:
 
 > Compare WCAG 2.2 Target Size (Minimum) with Apple's current minimum touch-target guidance. Summarise the practical implications for product designers.
 

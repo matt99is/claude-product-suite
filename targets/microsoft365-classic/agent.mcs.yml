@@ -48,4 +48,4 @@ gptCapabilities:
 
 aISettings:
   model:
-    modelNameHint: GPT55Chat
+    modelNameHint: Opus48
