@@ -66,6 +66,18 @@ test('classic Microsoft 365 candidate invokes source-led research without explic
   assert.match(agent, /Separate sourced findings from inference/i);
 });
 
+test('classic Microsoft 365 candidate carries the Claude source-quality workflow', async () => {
+  const agent = await read('targets/microsoft365-classic/agent.mcs.yml');
+
+  assert.match(agent, /Strong.*Official, primary, or original evidence/is);
+  assert.match(agent, /Medium.*Key Evidence only when corroborated by stronger evidence/is);
+  assert.match(agent, /Weak.*must never be Key Evidence/is);
+  assert.match(agent, /classify every serious candidate source by trust tier and allowed use/i);
+  assert.match(agent, /Exclude weak, duplicative, stale, or unretrievable sources from key evidence/i);
+  assert.match(agent, /If an expected official or primary source is not found/i);
+  assert.match(agent, /Trust tier.*Allowed use.*Why it matters.*caveat/is);
+});
+
 test('Microsoft 365 PoC documents its local validation and rollback boundary', async () => {
   const projectReadme = await read('README.md');
   const readme = await read('targets/microsoft365/README.md');
