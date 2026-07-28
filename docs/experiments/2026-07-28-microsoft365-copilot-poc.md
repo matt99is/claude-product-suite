@@ -1,7 +1,7 @@
 # Microsoft 365 Copilot proof of concept
 
 - Date started: 2026-07-28
-- Status: tenant import and first private writing test passed; broader runtime and publishing untested
+- Status: tenant import and private writing test passed; research is blocked by unavailable open-web search; publishing untested
 - Branch: `poc/microsoft365-copilot`
 - Commit establishing the PoC: `7457830`
 
@@ -42,14 +42,16 @@ The following results are proven locally:
 - The unmanaged solution imported successfully into a personal Developer environment with Dataverse.
 - `pac copilot clone` retrieved the imported agent with the full instructions intact. Differences from the committed workspace were YAML quoting, blank lines, field order, and final-newline normalisation only.
 - The first private Copilot Studio writing test produced a concise stakeholder rewrite, preserved the supplied facts and intent, and stayed proportional to the request.
+- A private research test routed correctly but could not retrieve live sources. The agent disclosed that limitation, then answered from training knowledge; this failed the source-led research quality bar because the cited pages were not actually read.
+- The new agent experience shows public websites, SharePoint, OneDrive for Business, and file upload as knowledge sources, but does not show the documented Web search setting for this agent/environment.
 - Repository contract tests verify the Microsoft workspace shape, supported routing, research guardrails, writing guardrails, documentation, and rollback boundary.
 - The full repository test suite and release checks pass.
 - The `main` branch and Claude plugin files remain unchanged.
 
 The following points are not yet proven:
 
-- The agent behaves well in Copilot Studio test chat and Microsoft 365 Copilot.
-- Research has sufficient source-retrieval capability in the chosen tenant and licensing configuration.
+- The agent behaves well beyond the tested writing case in Copilot Studio test chat and Microsoft 365 Copilot.
+- Open-web research can be enabled in the chosen tenant and environment. Microsoft documents an agent-level Web search setting, but it is absent here; the next diagnostic is the environment-level Bing search consent controlled by a Power Platform or Dynamics 365 administrator.
 - Local edits can be pushed, published, updated, and rolled back without losing the source alignment established by the post-import clone.
 - The reduced experience is useful enough to justify maintaining a Microsoft target.
 
@@ -67,6 +69,9 @@ Current Microsoft references:
 - [Microsoft 365 Copilot development prerequisites](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites)
 - [Power Platform CLI Copilot commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/copilot)
 - [Publishing an agent for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-copilot-studio/microsoft-365-copilot-extend-with-agents)
+- [Copilot Studio web search privacy and controls](https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-privacy-security-web-search)
+- [Manage knowledge sources in the new agent experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source)
+- [Power Platform regional data movement and Bing search settings](https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot)
 
 ## Tenant test matrix
 
@@ -90,8 +95,9 @@ Run these checks in order and record the result, tester, date, and material obse
 | Date | Area | Result | Observation |
 |---|---|---|---|
 | 2026-07-28 | Import | Pass | The unmanaged solution imported and the Product Suite PoC agent appeared without manual repair |
-| 2026-07-28 | Basic routing | Partial | A clear writing request selected writing behavior; the clear research route remains untested |
+| 2026-07-28 | Basic routing | Pass | Clear writing and current-research requests selected the intended behavior |
 | 2026-07-28 | Writing | Pass | The response was concise and preserved the facts and intent. It included a planning sentence, which the tester accepts. “On hold until that concludes” was accepted as a reasonable paraphrase of the supplied causal statement that the release decision remained pending while analytics validation was outstanding |
+| 2026-07-28 | Research evidence | Fail / blocked | No live web-browsing tool was available. The response disclosed this but then supplied remembered claims and URLs it had not read, so the output was not source-led. The documented Web search setting is absent from this agent's Knowledge controls pending an environment-admin check |
 
 ## Decision gate
 
@@ -118,3 +124,4 @@ Keep this section concise. Record only milestones that change the experiment dec
 - 2026-07-28: Local CLI-authored workspace created, contract-tested, and packaged successfully. Tenant import and runtime behavior remain untested.
 - 2026-07-28: Unmanaged solution imported into a personal Developer environment. The agent was identified and cloned back successfully; its instructions remained semantically aligned with the committed source. Private test-chat behavior remains untested.
 - 2026-07-28: First private Copilot Studio writing test passed. The agent selected writing behavior, produced a concise stakeholder rewrite, and preserved the source meaning; internal planning text was visible and accepted by the tester.
+- 2026-07-28: First source-led research test failed. The agent had no live browsing capability and answered from training knowledge after disclosing that limitation. The documented Web search toggle is absent from the agent UI; environment-level Bing search consent is the next diagnostic.
