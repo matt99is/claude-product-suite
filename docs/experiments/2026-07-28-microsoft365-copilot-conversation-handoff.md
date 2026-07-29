@@ -264,6 +264,57 @@ A pass requires the Microsoft agent to:
 - Minimal deployment, update, monitoring, cost-control, and rollback steps.
 - Explicit go/no-go criteria before a shared authoring layer or wider publication.
 
+## Outcome: experiment closed 2026-07-29
+
+This experiment is closed. The Microsoft target is not being built. The open
+decisions listed above are moot and no plan was produced against the planning
+brief.
+
+### Why it closed
+
+Two further platform findings settled it, both verified against Microsoft Learn:
+
+1. **Distribution.** A Power Platform Developer environment is single-user, so
+   the classic candidate was never a delivery route. The only zero-admin route
+   is an Agent Builder declarative agent shared by link from the Microsoft 365
+   Copilot app. Admin involvement was confirmed unavailable.
+2. **Instruction capacity.** Declarative agent instructions are capped at 8,000
+   characters. Microsoft explicitly advises against offloading instructions to
+   SharePoint or other knowledge sources to work around the cap, because that
+   content is treated as untrusted, is subject to cross-prompt-injection
+   classifiers, and can be blocked, truncated, or sanitized at runtime.
+
+The second finding is the decisive one and it outranks the earlier research
+retrieval problem. The Claude suite's architecture is progressive loading:
+router, then specialist `SKILL.md`, then playbook. Copilot has no equivalent.
+Everything must fit one 8,000-character field up front, and
+`product-suite-router/SKILL.md` alone is roughly 4,500 characters. A faithful
+port was never achievable; only a small family of separate, blunter
+single-purpose agents would have been, at roughly one skill per agent.
+
+### What replaced it
+
+The evidence gathered here was redirected into a business case for additional
+Claude seats, expanding the existing pilot from UX and UI to product owners and
+BAs. The proof-of-concept serves that case better than it served as a product:
+it is a documented negative test of the tooling the wider team already has,
+which pre-empts the "why can't they just use Copilot?" objection.
+
+Business case draft: `vault/Research/claude-seats-business-case-2026-07.md`.
+
+### State left behind
+
+- Branch `poc/microsoft365-copilot` is pushed to origin and retained as the record.
+- `main` and the Claude plugin were never modified.
+- The two tenant development agents still exist in the personal Power Platform
+  Developer environment. They were never published to an audience. Removing them
+  is an optional administrative cleanup, not a rollback requirement.
+
+### Reference
+
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-instructions
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+
 ## Rollback position
 
 The Claude plugin remains safe because all Microsoft work is isolated on the PoC branch and worktree. The tenant agents remain development experiments. Do not delete, publish, or replace them without separately confirming the exact target and intended audience.
