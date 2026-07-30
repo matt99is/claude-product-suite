@@ -78,6 +78,45 @@ plugin root by Claude plugin convention.
 
 ## Installation
 
+### Prerequisite: install Claude Code
+
+This plugin runs inside Claude Code, so install the Claude Code CLI before
+trying the plugin commands below.
+
+**macOS:** Open Terminal and run:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Alternatively, install it with Homebrew:
+
+```bash
+brew install --cask claude-code
+```
+
+**Windows:** Open PowerShell and run:
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Alternatively, install it with WinGet:
+
+```powershell
+winget install Anthropic.ClaudeCode
+```
+
+Open a new terminal after installation and check that the CLI is available:
+
+```bash
+claude --version
+```
+
+Then run `claude` and follow the sign-in prompts. See Anthropic's
+[Claude Code installation guide](https://code.claude.com/docs/en/installation)
+for system requirements, account access, and troubleshooting.
+
 From Claude Code CLI, install from GitHub with:
 
     /plugin marketplace add matt99is/claude-product-suite
