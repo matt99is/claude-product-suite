@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "check:fast": "npm test",
     "check": "npm test && npm run build"
   },
   "dependencies": {

@@ -32,6 +32,10 @@ Run `npm install` after the copy. If package installation needs network or user
 permission, explain that dependency plainly and request it rather than bypassing
 the environment.
 
+Initialise version control in the new project and make one commit once the
+scaffold runs. Describe it to the user as a save point they can return to, not as
+a git workflow. Do not create branches, worktrees, or pull requests.
+
 ## 4. Build the approved slice
 
 - Establish project tokens before component styling.
@@ -50,3 +54,5 @@ services.
 Use `playbooks/verify-and-handoff.md`. Start the local preview only after tests and
 the build succeed, then give the user the local address and a plain-language
 summary of what they can try.
+
+Commit the verified batch as the next save point.

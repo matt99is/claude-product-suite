@@ -22,10 +22,11 @@ npm install
 npm run dev
 ```
 
-Use the local address printed by Vite. The normal verification gate is:
+Use the local address printed by Vite. There are two verification gates:
 
 ```bash
-npm run check
+npm run check:fast   # tests only, for small changes
+npm run check        # tests and a production build, before handoff
 ```
 
 ## Documentation

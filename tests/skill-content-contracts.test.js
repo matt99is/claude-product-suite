@@ -414,6 +414,7 @@ test('prototyping skill supports approved local browser prototype workflows', as
   const create = await read('skills/prototyping/playbooks/create-prototype.md');
   const iterate = await read('skills/prototyping/playbooks/iterate-prototype.md');
   const verify = await read('skills/prototyping/playbooks/verify-and-handoff.md');
+  const fix = await read('skills/prototyping/playbooks/fix-prototype-issue.md');
   const starterPackage = JSON.parse(await read('skills/prototyping/assets/starter/package.json'));
   const rootPackage = JSON.parse(await read('package.json'));
   const starterAgents = await read('skills/prototyping/assets/starter/AGENTS.md');
@@ -435,6 +436,21 @@ test('prototyping skill supports approved local browser prototype workflows', as
   assert.match(skill, /exploratory high-fidelity/i);
   assert.match(skill, /local preview/i);
   assert.match(skill, /Do not deploy/i);
+
+  assert.match(skill, /One workflow controller/i);
+  assert.match(skill, /\*\*Tweak\.\*\*/);
+  assert.match(skill, /\*\*Batch\.\*\*/);
+  assert.match(skill, /Do not (produce|delegate).*(implementation plan|subagents)/is);
+  assert.match(fix, /Reproduce before changing anything/i);
+  assert.match(fix, /two failed fix attempts/i);
+  assert.match(pitfalls, /Rationalisations/i);
+  assert.match(fidelity, /recommendation/i);
+  assert.match(continuity, /Do not add specification/i);
+  assert.match(iterate, /fix-prototype-issue\.md/);
+  assert.match(verify, /What proves it/i);
+  assert.match(verify, /save point/i);
+  assert.match(verify, /fresh session/i);
+  assert.match(create, /save point/i);
 
   assert.match(fidelity, /matching viewport/i);
   assert.match(fidelity, /missing fonts/i);
@@ -462,6 +478,9 @@ test('prototyping skill supports approved local browser prototype workflows', as
 
   assert.equal(starterPackage.scripts.test, 'node --test');
   assert.match(starterPackage.scripts.check, /npm test.*npm run build/i);
+  assert.equal(starterPackage.scripts['check:fast'], 'npm test');
+  assert.match(starterAgents, /Change size/i);
+  assert.match(starterAgents, /check:fast/);
   assert.match(starterAgents, /README\.md/);
   assert.match(starterAgents, /docs\/PROTOTYPE\.md/);
   assert.match(starterClaude, /AGENTS\.md.*authoritative/is);

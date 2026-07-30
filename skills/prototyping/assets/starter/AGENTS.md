@@ -15,9 +15,26 @@ Before searching or editing:
 3. Read `docs/PROTOTYPE.md`.
 4. Inspect only the code and tests relevant to the requested journey.
 
-Before changing files, give the user a brief, non-technical rundown of the
-screens or flows, interaction depth, fidelity mode, known input gaps, and planned
-checks. Wait for approval.
+## Change size
+
+Match the process to the change. This is the only control on process depth; do
+not add a second round of design, planning, or review on top of it.
+
+**Tweak.** One clear, reversible, visible change to something that already
+exists. The request is the approval. State the change and the check you will run
+in one line, make it, then report.
+
+**Batch.** A new screen or journey, a fidelity change, a structural or state
+change, or anything touching persistence, services, or deployment. Give the user
+a brief, non-technical rundown of the screens or flows, interaction depth,
+fidelity mode, known input gaps, and planned checks. Wait for approval.
+
+When unsure, treat it as a batch. Read-only inspection needs no approval.
+
+- Do not write specification, plan, or implementation-record files for this
+  prototype. The rundown replaces them.
+- Do not delegate the build to subagents or run parallel agents per screen.
+- After two failed fix attempts, stop and report what has been ruled out.
 
 ## Boundaries
 
@@ -52,15 +69,27 @@ component details from code.
 npm run dev
 npm test
 npm run build
+npm run check:fast
 npm run check
 ```
 
 ## Verification
 
-Run `npm run check`. For visual or interaction changes, also inspect the primary
-journeys in a browser, check relevant mobile and desktop sizes, review console
-errors, keyboard focus, semantics, and screenshots, and compare design-matched
-work at the reference viewport.
+Scale the evidence to the change, and never report a check you did not run.
+
+- Tweak: run `npm run check:fast` and look at the screen you changed.
+- Batch: run `npm run check`, then inspect the primary journeys in a browser,
+  check relevant mobile and desktop sizes, review console errors, keyboard focus,
+  semantics, and screenshots, and compare design-matched work at the reference
+  viewport.
+
+Tests passing is not evidence that a journey works, and a clean terminal is not
+evidence that the browser console is clean. If a check was unavailable, say so
+rather than implying it passed.
+
+Commit a verified batch as a save point the user can return to. Do not create
+branches or pull requests, and do not commit, stash, or revert changes the user
+made themselves without asking.
 
 ## Structure
 

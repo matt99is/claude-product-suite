@@ -141,6 +141,7 @@ npm run release:check
 - API-bound helpers require the hand-test guide against a real Figma file; unit tests only cover pure-data helper behavior.
 - `skills/figma-writing/references/pitfalls.md` is an index. Read the focused topic files under `skills/figma-writing/references/pitfalls/` instead of loading the whole failure-mode catalogue by default.
 - Browser prototype work routes to `skills/prototyping/`; its bundled starter is structural and unbranded, and generated projects remain local unless deployment is separately requested.
+- Prototyping process depth is controlled solely by its tweak/batch change size. Do not add design documents, specifications, implementation plans, separate review loops, or subagent delegation to prototype work, and do not let generated prototypes accumulate plan or session-log files.
 
 ---
 
@@ -195,7 +196,7 @@ skills/
     SKILL.md                      # browser-prototype router and approval guard
     assets/starter/               # thin unbranded React/Vite starter
     references/                   # fidelity, architecture, continuity, and pitfalls
-    playbooks/                    # create, iterate, verify, and handoff recipes
+    playbooks/                    # create, iterate, fix, verify, and handoff recipes
 tests/                            # Node test suite and Figma mocks
 docs/
   hand-test-figma-helpers.md

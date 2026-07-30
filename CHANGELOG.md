@@ -6,6 +6,20 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
+### Added
+
+- Added a tweak/batch change-size split to `prototyping`, so a clear reversible change proceeds on the user's request instead of waiting for a second approval, while new screens, journeys, fidelity changes, and structural work still require a rundown.
+- Added a `One workflow controller` rule to `prototyping` that blocks a second lifecycle of design documents, written specifications, implementation plans, task checklists, separate review workflows, and per-screen subagent delegation.
+- Added `skills/prototyping/playbooks/fix-prototype-issue.md` for reproduce-first debugging with a stop rule after two failed fix attempts.
+- Added a claim/evidence table and a proportional verification gate to prototyping handoff, plus save-point commits and a fresh-session suggestion after substantial batches.
+- Added a rationalisation table to prototyping pitfalls, and guidance for resolving ambiguous visual decisions by offering options with a recommendation or showing cheap variants.
+- Added `check:fast` to the bundled prototype starter so iteration and handoff have separate verification depths.
+
+### Changed
+
+- Changed prototyping reference routing to just-in-time loading so a single build no longer loads every reference by default.
+- Changed prototyping continuity rules to forbid specification, plan, implementation-record, and session-log files inside generated prototypes, and to require tool-agnostic project documentation.
+
 ## [0.8.0] - 2026-07-27
 
 ### Added

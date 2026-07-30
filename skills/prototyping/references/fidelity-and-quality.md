@@ -12,6 +12,26 @@ Record the authority order in `docs/PROTOTYPE.md`. Prefer, in order:
 Do not blend conflicting sources silently. Ask which one wins when the conflict
 would materially change the result.
 
+## Resolving an ambiguous visual decision
+
+Only for a batch, and only when the answer would materially change what the user
+sees. Never for a tweak.
+
+**Offer options with a recommendation.** Give two, at most three, concrete
+directions in plain language, say which one you would pick and why, and stop
+there. One round only. A list of questions asks a non-technical user to design
+the thing themselves.
+
+**Show rather than ask when the question is visual.** If the difference is
+something they would recognise on sight but could not describe, build the cheapest
+version of each and let them look. A prototype is already the medium, so this is
+usually faster than the conversation about it.
+
+Judgement call: a question about a visual topic is not automatically a visual
+question. "Should this hold order history too?" is a scope question, so ask it in
+words. "Which of these two layouts reads better?" is worth showing. Keep shown
+variants throwaway-cheap, and fold the losing one back in immediately.
+
 ## Wireframe quality bar
 
 - Make hierarchy, content grouping, navigation, and primary actions clear.

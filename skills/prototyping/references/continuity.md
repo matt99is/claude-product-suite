@@ -7,6 +7,16 @@ A provider entry file such as `CLAUDE.md` may point to `AGENTS.md` and mirror it
 startup order. Keep it thin and do not duplicate project rules there; it is not a
 fourth source of current truth.
 
+Three documents is the whole system. Do not add specification, design, plan,
+implementation-record, decision-log, or session-summary files to the prototype,
+and do not create a `docs/` subtree of process artefacts. Every extra file is
+context a future session pays for on every task, and prototypes change too often
+for written plans to stay true.
+
+Write these documents for a person and a future session, without naming any
+specific AI tool or its commands. Record intent and current truth rather than the
+mechanics of how a change was made.
+
 ## `AGENTS.md`
 
 Keep under 160 lines. Include:
