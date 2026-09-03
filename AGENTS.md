@@ -145,6 +145,23 @@ npm run release:check
 
 ---
 
+## Development workflow
+
+- Follow the provider-neutral development policy in `../vault/Patterns/agent-development-operating-model.md`; it is the single authority for execution depth, debugging discipline, testing, review, and completion evidence.
+- Product Suite skills provide product-domain techniques inside that policy. They do not replace the development policy or add a second lifecycle.
+
+## Verification gates
+
+| Gate | Required evidence |
+|---|---|
+| Targeted test | Run the closest affected `node --test` file or helper test. |
+| Fast check | Run `npm test`. |
+| Full check | Run `npm test` and `npm run check`; add `npm run release:check` only for release-governance changes. |
+| User-journey check | Use the relevant manual flow: the Figma hand-test for API-bound helper work, or browser verification for prototype work. |
+| CI gate | No automated CI gate is currently configured; report local evidence explicitly. |
+
+---
+
 ## Repo structure
 
 ```text
