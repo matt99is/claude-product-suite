@@ -47,6 +47,12 @@ When unsure, treat it as a batch. Read-only inspection needs no approval.
 - Default to session-only state.
 - Do not add a backend, authentication, persistence, external services, or
   deployment without approval.
+- When remote browser review is requested, follow the sibling-vault
+  [preview-hosting policy](../vault/Patterns/preview-hosting.md) and
+  [preview service registry](../vault/Patterns/preview-service-registry.md): use
+  a protected `foundrylab.uk` preview before separately requested Netlify
+  publishing. A new starter has no preview route until one is provisioned and
+  verified.
 - Do not leave apparently interactive controls non-functional. Label and record
   deliberate placeholders in `docs/PROTOTYPE.md`.
 - Preserve unrelated user changes.
